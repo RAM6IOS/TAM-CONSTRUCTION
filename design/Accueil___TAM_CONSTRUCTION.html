@@ -1,0 +1,635 @@
+<!DOCTYPE html><html lang="fr" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Accueil — TAM CONSTRUCTION | Bureau d&#39;Études Techniques &amp; Réalisation TCE</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="812f96d9e0aaefd0===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-red': '#D92B2B',
+        'deep-black': '#151515',
+        'pure-white': '#FFFFFF',
+        'light-gray': '#F3F3F3',
+        'dark-gray': '#333333',
+        'primary': '#D92B2B',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#BD111A',
+        'primary-container': '#FFEDEA',
+        'on-primary-container': '#690007',
+        'secondary': '#151515',
+        'on-secondary': '#FFFFFF',
+        'surface': '#FFFFFF',
+        'on-surface': '#151515',
+        'surface-container-low': '#F3F3F3',
+        'surface-container': '#E5E2E1',
+        'surface-container-high': '#333333',
+        'on-surface-dark': '#FFFFFF',
+        'on-surface-variant': '#474646',
+        'outline': '#787776',
+        'outline-variant': '#E5E2E1',
+        'inverse-surface': '#151515',
+        'inverse-on-surface': '#FFFFFF',
+        'success': '#166534',
+        'on-success': '#FFFFFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'none': '0px',
+        'xs': '2px',
+        'sm': '4px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'section-lg': '96px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Red Hat Text"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md': ['44px', { lineHeight: '50px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.75px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@400;500&amp;family=Red+Hat+Text:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-screen flex flex-col antialiased">
+
+  <!-- HEADER -->
+  <header class="sticky top-0 z-50 bg-surface border-b border-outline-variant">
+    <div class="max-w-7xl mx-auto px-6 md:px-12 h-20 flex items-center justify-between gap-6">
+      <a href="../accueil/Accueil.html" class="flex items-center shrink-0" aria-label="TAM CONSTRUCTION — Accueil">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrAYSqXGUDzlet7pOVFCi2_dH4iIDTMD7--RU0a1iRi-JktbT85s5S-DXNfUPkG9kAOPhShcyVh_j4nJ9_TFvtB8TOiXu1-oMXi5Q8CYT04YwyodR4YKU8IYN1IWeGuU2RFOJAQzjBkH5ke8ptXahJCqbkHBnR8kJhUQ1XTPJD8UCvw8RVm38moZQ771o3cMQmH7yV7zoCk-0SdL0AJDLnOma5b9gSP885op7xz-mwDbdyQST2WdqRFTbcw" alt="TAM CONSTRUCTION" class="h-14 w-auto object-contain" data-stitch-original-src="aebdc24b9499364a===../../uploads/cdc44qkrvljgrfmwpbglbfoop9q86l70q52vp6na-cb2a69.jpg">
+      </a>
+
+      <nav aria-label="Navigation principale" class="hidden lg:flex items-center gap-8">
+        <a href="../accueil/Accueil.html" aria-current="page" class="font-label text-label-lg text-primary border-b-2 border-primary py-1 transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Accueil</span>
+        </a>
+        <a href="../a-propos/APropos.html" class="font-label text-label-lg text-on-surface hover:text-primary py-1 border-b-2 border-transparent transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">À propos</span>
+        </a>
+        <a href="../nos-services/NosServices.html" class="font-label text-label-lg text-on-surface hover:text-primary py-1 border-b-2 border-transparent transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Nos services</span>
+        </a>
+        <a href="../nos-realisations/NosRealisations.html" class="font-label text-label-lg text-on-surface hover:text-primary py-1 border-b-2 border-transparent transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Nos réalisations</span>
+        </a>
+        <a href="../expertise/Expertise.html" class="font-label text-label-lg text-on-surface hover:text-primary py-1 border-b-2 border-transparent transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Expertise</span>
+        </a>
+        <a href="../contact/Contact.html" class="font-label text-label-lg text-on-surface hover:text-primary py-1 border-b-2 border-transparent transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Contact</span>
+        </a>
+      </nav>
+
+      <div class="flex items-center gap-4">
+        <a href="../contact/Contact.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="hidden sm:inline-flex items-center justify-center bg-primary hover:bg-primary-hover text-on-primary px-6 py-3 rounded-xs font-label text-label-lg transition-colors duration-state-change ease-state-change">
+          <span data-design-text-token="label-lg">Demander un devis</span>
+        </a>
+        <button id="mobile-menu-btn" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mobile-menu" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" class="lg:hidden inline-flex items-center justify-center w-11 h-11 bg-surface hover:bg-surface-container-low text-on-surface border border-outline-variant rounded-xs transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-surface border-t border-outline-variant px-6 py-6">
+      <nav aria-label="Navigation mobile" class="flex flex-col gap-4">
+        <a href="../accueil/Accueil.html" aria-current="page" class="font-label text-label-lg text-primary py-2 border-l-2 border-primary pl-3">
+          <span data-design-text-token="label-lg">Accueil</span>
+        </a>
+        <a href="../a-propos/APropos.html" class="font-label text-label-lg text-on-surface hover:text-primary py-2 pl-3">
+          <span data-design-text-token="label-lg">À propos</span>
+        </a>
+        <a href="../nos-services/NosServices.html" class="font-label text-label-lg text-on-surface hover:text-primary py-2 pl-3">
+          <span data-design-text-token="label-lg">Nos services</span>
+        </a>
+        <a href="../nos-realisations/NosRealisations.html" class="font-label text-label-lg text-on-surface hover:text-primary py-2 pl-3">
+          <span data-design-text-token="label-lg">Nos réalisations</span>
+        </a>
+        <a href="../expertise/Expertise.html" class="font-label text-label-lg text-on-surface hover:text-primary py-2 pl-3">
+          <span data-design-text-token="label-lg">Expertise</span>
+        </a>
+        <a href="../contact/Contact.html" class="font-label text-label-lg text-on-surface hover:text-primary py-2 pl-3">
+          <span data-design-text-token="label-lg">Contact</span>
+        </a>
+        <a href="../contact/Contact.html" class="mt-2 inline-flex items-center justify-center bg-primary hover:bg-primary-hover text-on-primary px-6 py-3 rounded-xs font-label text-label-lg">
+          <span data-design-text-token="label-lg">Demander un devis</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="flex-1">
+
+    <!-- HERO SECTION -->
+    <section class="relative bg-secondary text-on-secondary overflow-hidden">
+      <div class="absolute inset-0">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrCJlJCbiDKEnqM7HOG7kgc5gKg575vyLQdPTWj_lfrDaEDBOCgu47tnEy9Uz3MMrjMHoMTm_5atrGbKaCf4ITPwLmQafePOKP8lGImQRtT5K9_zM-rJyOqZN_NvXUC_kS19Uom32oFPM1VgLKhSvoNEAJFHFlZ4yFRcRS00awO36obaNKC3iPxGP2rSTgGGBGnbASSGhraF7VcKsmj9x8DrpQZIr5ozN33vuZrnBDZr7LmNdUiTG53CXEw" alt="Ouvrage architectural moderne en béton et verre en Algérie" class="w-full h-full object-cover opacity-45" data-stitch-original-src="bac9dcdc314826d9===../../images/hero_architecture.jpg">
+        <div class="absolute inset-0 bg-secondary/65"></div>
+      </div>
+      <div class="relative max-w-7xl mx-auto px-6 md:px-12 py-20 md:py-32 grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
+        <div class="lg:col-span-9 flex flex-col gap-6">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-0.5 bg-primary" aria-hidden="true"></span>
+            <span data-design-text-token="label-md" class="font-label text-label-md uppercase tracking-wider text-on-secondary">Bureau d&#39;Études Techniques &amp; Réalisation TCE</span>
+          </div>
+          <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-on-secondary text-balance">
+            Construire avec précision. Réaliser avec confiance.
+          </h1>
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-secondary max-w-2xl text-pretty">
+            Votre partenaire en études techniques, expertise et réalisation de projets de construction tous corps d&#39;état.
+          </p>
+          <div class="flex flex-wrap items-center gap-4 pt-2">
+            <a href="../nos-services/NosServices.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center gap-2 bg-primary hover:bg-primary-hover text-on-primary px-6 py-3 rounded-xs font-label text-label-lg transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Découvrir nos services</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+            </a>
+            <a href="../contact/Contact.html" data-component-id="button-tertiary" data-component-type="button" data-component-variant="tertiary" class="inline-flex items-center justify-center bg-surface hover:bg-surface-container-low text-on-surface px-6 py-3 rounded-xs font-label text-label-lg transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Discuter de votre projet</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRÉSENTATION -->
+    <section class="bg-surface py-16 md:py-24 border-b border-outline-variant">
+      <div class="max-w-7xl mx-auto px-6 md:px-12 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-6 flex flex-col gap-5">
+          <div class="flex items-center gap-3">
+            <span class="w-6 h-0.5 bg-primary" aria-hidden="true"></span>
+            <span data-design-text-token="label-md" class="font-label text-label-md uppercase tracking-wider text-primary">Présentation</span>
+          </div>
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface text-balance">
+            Une expertise technique au service de vos projets.
+          </h2>
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant text-pretty">
+            TAM CONSTRUCTION accompagne les projets de construction à travers les études techniques, l&#39;expertise et les travaux de réalisation, avec une approche axée sur la rigueur, la qualité et la maîtrise technique.
+          </p>
+          <div class="pt-2">
+            <a href="../a-propos/APropos.html" class="inline-flex items-center gap-2 font-label text-label-lg text-primary hover:text-primary-hover transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Découvrir l&#39;entreprise</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+            </a>
+          </div>
+        </div>
+        <div class="lg:col-span-6">
+          <div class="aspect-video bg-surface-container-low border border-outline-variant rounded-xs overflow-hidden">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDFIx3h82-1UKGju3jIQ17Jxf8Mtj5UBdjHra0dBNCHfaGJVENOt3SEEAFYrzBkBn2YoD813AV1dajBPhuLzlFJ_DVFgxsBDAIa6gyYFOiS-2EiMjEwDfJi7w8ApLrdwJAYPJVJPHprABD89GVhTi2E9iL-6DIEZY7WorDP5LoxLtjzEb-bhlSPuvqkDGH2oGL5mFCiOdOrzlVBliR7qqVkKvST0woW7Sdq-AkYumxdPh59Z4xmvX04VbH-3N_zRg" alt="Ingénieurs et architectes consultant des plans techniques sur chantier" class="w-full h-full object-cover" data-stitch-original-src="b00454a58d7cac92===../../images/about_engineering_team.jpg">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NOS DOMAINES D'INTERVENTION (6 SERVICES) -->
+    <section class="bg-surface-container-low py-16 md:py-24 border-b border-outline-variant">
+      <div class="max-w-7xl mx-auto px-6 md:px-12 flex flex-col gap-12">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+          <div class="flex flex-col gap-3 max-w-2xl">
+            <div class="flex items-center gap-3">
+              <span class="w-6 h-0.5 bg-primary" aria-hidden="true"></span>
+              <span data-design-text-token="label-md" class="font-label text-label-md uppercase tracking-wider text-primary-hover">Pôles de compétences</span>
+            </div>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface">
+              Nos domaines d&#39;intervention
+            </h2>
+          </div>
+          <a href="../nos-services/NosServices.html" class="inline-flex items-center gap-2 font-label text-label-lg text-on-surface hover:text-primary-hover transition-colors duration-state-change shrink-0">
+            <span data-design-text-token="label-lg">Tous nos services</span>
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
+          <!-- 1 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface border border-outline-variant rounded-xs overflow-hidden flex flex-col justify-between h-full">
+            <div>
+              <div class="aspect-[4/3] bg-surface-container overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDh7JX35kLqDYuz0-asZMIVHtHJuHYjCWY-_mnivCERB-XzG8EibmXJ9s5WZmL_uIMLhZL2_xEU3CwYl_ldPve71roCA49gJ821KJHThnhNBzo9Fdd-2wNRroa3V0wZzP_neZ9t3YfyMT-W1lPruD_PrpNetnk9GNcP4iMoH0agsNo7mGS8lQwYM_mzd-iCMdDFap8yQjhHnUAXL1XMBTj2JSpm6VN1C23P4yl7MT_J5ijoWpICjCLEQkVMO73GSsMI11E" alt="Études techniques et génie civil" class="w-full h-full object-cover" data-stitch-original-src="8a07fd02f3f17270===../../images/service_civil_engineering.jpg">
+              </div>
+              <div class="p-6 flex flex-col gap-2">
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Études techniques et génie civil</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Calculs de structures, études de stabilité et dimensionnement d&#39;ouvrages en béton armé ou charpente métallique.</p>
+              </div>
+            </div>
+            <footer class="px-6 pb-6 pt-3 border-t border-outline-variant">
+              <a href="../nos-services/NosServices.html#etudes-genie-civil" class="inline-flex items-center gap-2 font-label text-label-lg text-primary hover:text-primary-hover transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">En savoir plus</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+              </a>
+            </footer>
+          </article>
+
+          <!-- 2 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface border border-outline-variant rounded-xs overflow-hidden flex flex-col justify-between h-full">
+            <div>
+              <div class="aspect-[4/3] bg-surface-container overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCTqmpSjleQXCsBvdsPN2hCG2pITvb0I7-nuYqh5TgDXm_DqUbE5JKEPkFQ1rRagKh0E0Qm0IzOXJZbLAoGenK4ZlVGApNbgTrqQ-2sLLldFhzdgC-5wr89ZjXnx501mmzawfi3LHAh2RnTR48rWafpge2lCO18Q3bsNpQ_Eznicoc_-LDunBToj8fEdCwPPtvYnxcbyiesnT_tzWSSsi-4ge_VoGR1bVKBECXI05_F9vvEvNCwnB8zR-ZNeGqD" alt="Architecture et conception" class="w-full h-full object-cover" data-stitch-original-src="744baab0f59a9a5f===../../images/service_architecture.jpg">
+              </div>
+              <div class="p-6 flex flex-col gap-2">
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Architecture et conception</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Conception architecturale, études de bâtiments fonctionnels et préparation complète des dossiers techniques.</p>
+              </div>
+            </div>
+            <footer class="px-6 pb-6 pt-3 border-t border-outline-variant">
+              <a href="../nos-services/NosServices.html#architecture-conception" class="inline-flex items-center gap-2 font-label text-label-lg text-primary hover:text-primary-hover transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">En savoir plus</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+              </a>
+            </footer>
+          </article>
+
+          <!-- 3 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface border border-outline-variant rounded-xs overflow-hidden flex flex-col justify-between h-full">
+            <div>
+              <div class="aspect-[4/3] bg-surface-container overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrD26DbwTzp-cdsb_UUDtpnatfmtcGK6TYOOOn74pqqFIaZtWt5vySp3daG9ytH-6LZjr5g6M0DpYWpZ8g49TpNk3DFRGex6CN4HLm829IWRVtq0ulZsmuIgdIl5tbGpwdai4DA7Cj5SF_MxLcZ14jZEOLtzhIrq5WGzxRGbagOIZ9ZQsm9LRasjtzMw6gzuQ1yUjWXdjWrnk7bI-HQ_CJB9LIYr0oM6cx7_QmZljJ9DuXB5V2GteZCBDXK_sC6SnQOQ" alt="Structures métalliques et béton armé" class="w-full h-full object-cover" data-stitch-original-src="9e1a98eea571769a===../../images/service_steel_structure.jpg">
+              </div>
+              <div class="p-6 flex flex-col gap-2">
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Structures métalliques et béton armé</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Conception, modélisation et mise en œuvre de charpentes métalliques et d&#39;ossatures en béton armé.</p>
+              </div>
+            </div>
+            <footer class="px-6 pb-6 pt-3 border-t border-outline-variant">
+              <a href="../nos-services/NosServices.html#etudes-genie-civil" class="inline-flex items-center gap-2 font-label text-label-lg text-primary hover:text-primary-hover transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">En savoir plus</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+              </a>
+            </footer>
+          </article>
+
+          <!-- 4 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface border border-outline-variant rounded-xs overflow-hidden flex flex-col justify-between h-full">
+            <div>
+              <div class="aspect-[4/3] bg-surface-container overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDrERAuxu_vcTT3UERXl0l-U4X1l8Jk4i9OOrCuy2G2gHrj8obQ-o-F7chPwcuAkuE8uWKPF74PBG__VyL8Vq-RCsLFG536X52pkbiQE1_iTrL8n9WX_yqRuuTy4C-Shcyz_4-QKpiDnkSItDZnEa5rwtmnweJ0SBtjxNKwvChwhljZmf4olfMCWhkf_HZOmzzSbPkW6brW9sJKam0_wGphmN73XDAtSDPVwqdExOkGsUty4dc3WidBbh4" alt="Expertise et diagnostics techniques" class="w-full h-full object-cover" data-stitch-original-src="94ab5201f84cb305===../../images/service_expertise.jpg">
+              </div>
+              <div class="p-6 flex flex-col gap-2">
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Expertise et diagnostics techniques</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Constatations sur site, évaluation de l&#39;état des ouvrages et rédaction de rapports techniques détaillés.</p>
+              </div>
+            </div>
+            <footer class="px-6 pb-6 pt-3 border-t border-outline-variant">
+              <a href="../expertise/Expertise.html" class="inline-flex items-center gap-2 font-label text-label-lg text-primary hover:text-primary-hover transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">En savoir plus</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+              </a>
+            </footer>
+          </article>
+
+          <!-- 5 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface border border-outline-variant rounded-xs overflow-hidden flex flex-col justify-between h-full">
+            <div>
+              <div class="aspect-[4/3] bg-surface-container overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCQzTrP0lFSe_FAjXw-_hbnzxhl3qFhi64oIHYkddK7mV3vB_C8mx0HLo4Fp_0_njv3qKPyXidqWIEsSTwD1THXDn34jRIXVi37ikK5IHC80wwxf7kYuZ97qBO7_IotBbTvqZAod3-3BoYnihU43U293sJRDJc7D9cBXhdhS6IN5SLSUNAIbfEgeBh5V8aDCUHcZs6LRtU_0nBR0FtGhcX0IxGhuWb3MfhFbF0yMdSODUPbIWDUhq3w3Z76Khs" alt="Suivi et contrôle des travaux" class="w-full h-full object-cover" data-stitch-original-src="01b64b66adb39834===../../images/service_supervision.jpg">
+              </div>
+              <div class="p-6 flex flex-col gap-2">
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Suivi et contrôle des travaux</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Pilotage de chantier, contrôle qualité des matériaux et vérification rigoureuse de l&#39;avancement.</p>
+              </div>
+            </div>
+            <footer class="px-6 pb-6 pt-3 border-t border-outline-variant">
+              <a href="../nos-services/NosServices.html#suivi-controle" class="inline-flex items-center gap-2 font-label text-label-lg text-primary hover:text-primary-hover transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">En savoir plus</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+              </a>
+            </footer>
+          </article>
+
+          <!-- 6 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface border border-outline-variant rounded-xs overflow-hidden flex flex-col justify-between h-full">
+            <div>
+              <div class="aspect-[4/3] bg-surface-container overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAQQFfsGB-SJrkgqjjksAnBP6ahhTX2cgiKqnJUnwOTJnxm1x62KfrbelGjR-M1Q-MfjVEuphkoPooep-9L0CAlkEgfk3kOmhSLU_rwqu12mKGqEzFYWaUTpc_eqj3-jUXgFfCLaC0w7lZ9mvN8-k23qzXHKEwMM7fZBeEBpilauSq_Y3nwMjs6-dTNpFe4fjNxgFrXp-OMBkaAejpzh4GiAAFTUTG9X5SQUpl1fptooOpbAnA6QJ9V35TE0HkeKonjMQ" alt="Réalisation tous corps d&#39;état" class="w-full h-full object-cover" data-stitch-original-src="cd17566eda2b62e1===../../images/service_tce_construction.jpg">
+              </div>
+              <div class="p-6 flex flex-col gap-2">
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Réalisation tous corps d&#39;état</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Exécution complète des travaux de gros œuvre, second œuvre et finitions dans le respect des délais.</p>
+              </div>
+            </div>
+            <footer class="px-6 pb-6 pt-3 border-t border-outline-variant">
+              <a href="../nos-services/NosServices.html#realisation-tce" class="inline-flex items-center gap-2 font-label text-label-lg text-primary hover:text-primary-hover transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">En savoir plus</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+              </a>
+            </footer>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- NOTRE APPROCHE (4 ÉTAPES) -->
+    <section class="bg-secondary text-on-secondary py-16 md:py-24">
+      <div class="max-w-7xl mx-auto px-6 md:px-12 flex flex-col gap-12">
+        <div class="flex flex-col gap-3 max-w-2xl">
+          <div class="flex items-center gap-3">
+            <span class="w-6 h-0.5 bg-primary" aria-hidden="true"></span>
+            <span data-design-text-token="label-md" class="font-label text-label-md uppercase tracking-wider text-on-secondary">Méthodologie</span>
+          </div>
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-secondary">
+            Notre approche
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div class="border-t-2 border-primary pt-6 flex flex-col gap-3">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-widest text-on-secondary tabular-nums">01</span>
+            <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-secondary">Analyse du besoin</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-outline-variant">Cadrage du programme, visite technique et définition des contraintes réglementaires et structurelles.</p>
+          </div>
+
+          <div class="border-t-2 border-surface-container-high pt-6 flex flex-col gap-3">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-widest text-on-secondary tabular-nums">02</span>
+            <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-secondary">Étude et conception</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-outline-variant">Élaboration des plans d&#39;architecture, calculs de stabilité, métrés et dossiers d&#39;exécution.</p>
+          </div>
+
+          <div class="border-t-2 border-surface-container-high pt-6 flex flex-col gap-3">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-widest text-on-secondary tabular-nums">03</span>
+            <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-secondary">Planification et réalisation</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-outline-variant">Organisation des ressources, coordination des corps d&#39;état et exécution rigoureuse sur chantier.</p>
+          </div>
+
+          <div class="border-t-2 border-surface-container-high pt-6 flex flex-col gap-3">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-widest text-on-secondary tabular-nums">04</span>
+            <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-secondary">Suivi et contrôle</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-outline-variant">Vérification continue de la qualité, rapports d&#39;avancement et réception conforme de l&#39;ouvrage.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NOS RÉALISATIONS (GALERIE ILLUSTRATIVE) -->
+    <section class="bg-surface py-16 md:py-24 border-b border-outline-variant">
+      <div class="max-w-7xl mx-auto px-6 md:px-12 flex flex-col gap-12">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+          <div class="flex flex-col gap-3 max-w-2xl">
+            <div class="flex items-center gap-3">
+              <span class="w-6 h-0.5 bg-primary" aria-hidden="true"></span>
+              <span data-design-text-token="label-md" class="font-label text-label-md uppercase tracking-wider text-primary">Galerie illustrative</span>
+            </div>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface">
+              Nos réalisations
+            </h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+              Exemples visuels illustrant nos typologies d&#39;intervention en études, structures et construction tous corps d&#39;état.
+            </p>
+          </div>
+          <a href="../nos-realisations/NosRealisations.html" class="inline-flex items-center gap-2 font-label text-label-lg text-primary hover:text-primary-hover transition-colors duration-state-change shrink-0">
+            <span data-design-text-token="label-lg">Explorer la galerie</span>
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+          <a href="../nos-realisations/NosRealisations.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group bg-surface border border-outline-variant hover:border-secondary rounded-xs overflow-hidden flex flex-col justify-between h-full transition-colors duration-state-change">
+            <div>
+              <div class="aspect-[4/3] bg-surface-container overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAQQFfsGB-SJrkgqjjksAnBP6ahhTX2cgiKqnJUnwOTJnxm1x62KfrbelGjR-M1Q-MfjVEuphkoPooep-9L0CAlkEgfk3kOmhSLU_rwqu12mKGqEzFYWaUTpc_eqj3-jUXgFfCLaC0w7lZ9mvN8-k23qzXHKEwMM7fZBeEBpilauSq_Y3nwMjs6-dTNpFe4fjNxgFrXp-OMBkaAejpzh4GiAAFTUTG9X5SQUpl1fptooOpbAnA6QJ9V35TE0HkeKonjMQ" alt="Illustration de bâtiment résidentiel et tertiaire" class="w-full h-full object-cover" data-stitch-original-src="cd17566eda2b62e1===../../images/service_tce_construction.jpg">
+              </div>
+              <div class="p-6 flex flex-col gap-2">
+                <span data-design-text-token="label-md" class="font-label text-label-md uppercase tracking-wider text-primary">Construction</span>
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface group-hover:text-primary transition-colors duration-state-change">Ensemble résidentiel et tertiaire</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Illustration de réalisation complète tous corps d&#39;état avec façade architecturale contemporaine.</p>
+              </div>
+            </div>
+            <div class="px-6 pb-6 pt-3 border-t border-outline-variant flex items-center justify-between">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface group-hover:text-primary">Voir le projet</span>
+              <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">arrow_forward</span>
+            </div>
+          </a>
+
+          <a href="../nos-realisations/NosRealisations.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group bg-surface border border-outline-variant hover:border-secondary rounded-xs overflow-hidden flex flex-col justify-between h-full transition-colors duration-state-change">
+            <div>
+              <div class="aspect-[4/3] bg-surface-container overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrD26DbwTzp-cdsb_UUDtpnatfmtcGK6TYOOOn74pqqFIaZtWt5vySp3daG9ytH-6LZjr5g6M0DpYWpZ8g49TpNk3DFRGex6CN4HLm829IWRVtq0ulZsmuIgdIl5tbGpwdai4DA7Cj5SF_MxLcZ14jZEOLtzhIrq5WGzxRGbagOIZ9ZQsm9LRasjtzMw6gzuQ1yUjWXdjWrnk7bI-HQ_CJB9LIYr0oM6cx7_QmZljJ9DuXB5V2GteZCBDXK_sC6SnQOQ" alt="Illustration de charpente métallique" class="w-full h-full object-cover" data-stitch-original-src="9e1a98eea571769a===../../images/service_steel_structure.jpg">
+              </div>
+              <div class="p-6 flex flex-col gap-2">
+                <span data-design-text-token="label-md" class="font-label text-label-md uppercase tracking-wider text-primary">Structures métalliques</span>
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface group-hover:text-primary transition-colors duration-state-change">Charpente métallique de grande portée</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Illustration d&#39;étude de stabilité et de montage de structure acier pour bâtiment industriel.</p>
+              </div>
+            </div>
+            <div class="px-6 pb-6 pt-3 border-t border-outline-variant flex items-center justify-between">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface group-hover:text-primary">Voir le projet</span>
+              <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">arrow_forward</span>
+            </div>
+          </a>
+
+          <a href="../nos-realisations/NosRealisations.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group bg-surface border border-outline-variant hover:border-secondary rounded-xs overflow-hidden flex flex-col justify-between h-full transition-colors duration-state-change">
+            <div>
+              <div class="aspect-[4/3] bg-surface-container overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDh7JX35kLqDYuz0-asZMIVHtHJuHYjCWY-_mnivCERB-XzG8EibmXJ9s5WZmL_uIMLhZL2_xEU3CwYl_ldPve71roCA49gJ821KJHThnhNBzo9Fdd-2wNRroa3V0wZzP_neZ9t3YfyMT-W1lPruD_PrpNetnk9GNcP4iMoH0agsNo7mGS8lQwYM_mzd-iCMdDFap8yQjhHnUAXL1XMBTj2JSpm6VN1C23P4yl7MT_J5ijoWpICjCLEQkVMO73GSsMI11E" alt="Illustration d&#39;ouvrage en béton armé" class="w-full h-full object-cover" data-stitch-original-src="8a07fd02f3f17270===../../images/service_civil_engineering.jpg">
+              </div>
+              <div class="p-6 flex flex-col gap-2">
+                <span data-design-text-token="label-md" class="font-label text-label-md uppercase tracking-wider text-primary">Béton armé</span>
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface group-hover:text-primary transition-colors duration-state-change">Ossature et voiles en béton armé</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Illustration de génie civil, dimensionnement parasismique et suivi de coulage sur chantier.</p>
+              </div>
+            </div>
+            <div class="px-6 pb-6 pt-3 border-t border-outline-variant flex items-center justify-between">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface group-hover:text-primary">Voir le projet</span>
+              <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">arrow_forward</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- POURQUOI NOUS CHOISIR -->
+    <section class="bg-surface-container-low py-16 md:py-24 border-b border-outline-variant">
+      <div class="max-w-7xl mx-auto px-6 md:px-12 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+        <div class="lg:col-span-5 flex flex-col gap-4">
+          <div class="flex items-center gap-3">
+            <span class="w-6 h-0.5 bg-primary" aria-hidden="true"></span>
+            <span data-design-text-token="label-md" class="font-label text-label-md uppercase tracking-wider text-primary-hover">Engagements</span>
+          </div>
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface text-balance">
+            Pourquoi nous choisir ?
+          </h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+            Une gouvernance technique unifiée entre le bureau d&#39;études et le terrain, pour sécuriser chaque phase de votre investissement.
+          </p>
+        </div>
+
+        <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-6">
+          <div class="bg-surface border border-outline-variant rounded-xs p-6 flex flex-col gap-2">
+            <span class="material-symbols-outlined text-headline-md text-primary" aria-hidden="true">precision_manufacturing</span>
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Approche technique</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Décisions fondées sur l&#39;ingénierie, le calcul et l&#39;analyse objective des contraintes du site.</p>
+          </div>
+          <div class="bg-surface border border-outline-variant rounded-xs p-6 flex flex-col gap-2">
+            <span class="material-symbols-outlined text-headline-md text-primary" aria-hidden="true">architecture</span>
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Études adaptées aux projets</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Solutions dimensionnées sur mesure selon l&#39;usage, le budget et les exigences réglementaires.</p>
+          </div>
+          <div class="bg-surface border border-outline-variant rounded-xs p-6 flex flex-col gap-2">
+            <span class="material-symbols-outlined text-headline-md text-primary" aria-hidden="true">hub</span>
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Coordination des interventions</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Synchronisation fluide entre conception, corps d&#39;état techniques et exécution chantier.</p>
+          </div>
+          <div class="bg-surface border border-outline-variant rounded-xs p-6 flex flex-col gap-2">
+            <span class="material-symbols-outlined text-headline-md text-primary" aria-hidden="true">verified</span>
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Suivi et contrôle</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Contrôle qualité continu, vérifications techniques et comptes-rendus d&#39;avancement clairs.</p>
+          </div>
+          <div class="sm:col-span-2 bg-surface border border-outline-variant rounded-xs p-6 flex items-start gap-4">
+            <span class="material-symbols-outlined text-headline-md text-primary shrink-0" aria-hidden="true">handshake</span>
+            <div class="flex flex-col gap-1">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Accompagnement du projet</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Un interlocuteur technique dédié de l&#39;avant-projet jusqu&#39;à la livraison de l&#39;ouvrage.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FINAL CTA -->
+    <section class="bg-surface py-16 md:py-24">
+      <div class="max-w-7xl mx-auto px-6 md:px-12">
+        <div class="bg-secondary text-on-secondary rounded-xs p-8 md:p-14 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+          <div class="flex flex-col gap-3 max-w-2xl">
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-secondary">
+              Vous avez un projet de construction ?
+            </h2>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-outline-variant">
+              Échangeons sur votre projet et identifions les solutions techniques adaptées à vos besoins.
+            </p>
+          </div>
+          <div class="shrink-0">
+            <a href="../contact/Contact.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center gap-2 bg-primary hover:bg-primary-hover text-on-primary px-6 py-3 rounded-xs font-label text-label-lg transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Contactez-nous</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-secondary text-on-secondary border-t border-surface-container-high">
+    <div class="max-w-7xl mx-auto px-6 md:px-12 py-14 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
+      <div class="flex flex-col gap-4">
+        <div class="bg-surface p-3 rounded-xs inline-block w-fit">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAYSqXGUDzlet7pOVFCi2_dH4iIDTMD7--RU0a1iRi-JktbT85s5S-DXNfUPkG9kAOPhShcyVh_j4nJ9_TFvtB8TOiXu1-oMXi5Q8CYT04YwyodR4YKU8IYN1IWeGuU2RFOJAQzjBkH5ke8ptXahJCqbkHBnR8kJhUQ1XTPJD8UCvw8RVm38moZQ771o3cMQmH7yV7zoCk-0SdL0AJDLnOma5b9gSP885op7xz-mwDbdyQST2WdqRFTbcw" alt="TAM CONSTRUCTION" class="h-12 w-auto object-contain" data-stitch-original-src="aebdc24b9499364a===../../uploads/cdc44qkrvljgrfmwpbglbfoop9q86l70q52vp6na-cb2a69.jpg">
+        </div>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-outline-variant">
+          Bureau d&#39;Études Techniques et Expertise — Entreprise de Réalisations Tous Corps d&#39;État en Algérie.
+        </p>
+      </div>
+
+      <div class="flex flex-col gap-3">
+        <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-secondary">Navigation</h3>
+        <ul class="flex flex-col gap-2">
+          <li><a href="../accueil/Accueil.html" class="font-body text-body-sm text-outline-variant hover:text-on-secondary transition-colors">Accueil</a></li>
+          <li><a href="../a-propos/APropos.html" class="font-body text-body-sm text-outline-variant hover:text-on-secondary transition-colors">À propos</a></li>
+          <li><a href="../nos-services/NosServices.html" class="font-body text-body-sm text-outline-variant hover:text-on-secondary transition-colors">Nos services</a></li>
+          <li><a href="../nos-realisations/NosRealisations.html" class="font-body text-body-sm text-outline-variant hover:text-on-secondary transition-colors">Nos réalisations</a></li>
+          <li><a href="../expertise/Expertise.html" class="font-body text-body-sm text-outline-variant hover:text-on-secondary transition-colors">Expertise</a></li>
+          <li><a href="../contact/Contact.html" class="font-body text-body-sm text-outline-variant hover:text-on-secondary transition-colors">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="flex flex-col gap-3">
+        <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-secondary">Domaines clés</h3>
+        <ul class="flex flex-col gap-2">
+          <li><a href="../nos-services/NosServices.html#etudes-genie-civil" class="font-body text-body-sm text-outline-variant hover:text-on-secondary transition-colors">Études techniques &amp; génie civil</a></li>
+          <li><a href="../nos-services/NosServices.html#architecture-conception" class="font-body text-body-sm text-outline-variant hover:text-on-secondary transition-colors">Architecture et conception</a></li>
+          <li><a href="../nos-services/NosServices.html#expertise-technique" class="font-body text-body-sm text-outline-variant hover:text-on-secondary transition-colors">Expertise technique</a></li>
+          <li><a href="../nos-services/NosServices.html#suivi-controle" class="font-body text-body-sm text-outline-variant hover:text-on-secondary transition-colors">Suivi et contrôle des travaux</a></li>
+          <li><a href="../nos-services/NosServices.html#realisation-tce" class="font-body text-body-sm text-outline-variant hover:text-on-secondary transition-colors">Réalisation tous corps d&#39;état</a></li>
+        </ul>
+      </div>
+
+      <div class="flex flex-col gap-3">
+        <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-secondary">Coordonnées</h3>
+        <ul class="flex flex-col gap-2 font-body text-body-sm text-outline-variant">
+          <li>Algérie — [Adresse du siège à compléter]</li>
+          <li>[Téléphone à compléter]</li>
+          <li>[Email de contact à compléter]</li>
+        </ul>
+        <a href="../contact/Contact.html" class="mt-2 inline-flex items-center gap-2 font-label text-label-lg text-on-secondary hover:underline">
+          <span data-design-text-token="label-lg">Demander un devis</span>
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="border-t border-surface-container-high">
+      <div class="max-w-7xl mx-auto px-6 md:px-12 py-5 flex flex-col sm:flex-row items-center justify-between gap-4 font-body text-body-sm text-outline-variant">
+        <span>© TAM CONSTRUCTION — Tous droits réservés.</span>
+        <span>Concept de site corporate préparé par BITA Agency</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const btn = document.getElementById('mobile-menu-btn');
+    const menu = document.getElementById('mobile-menu');
+    if (btn && menu) {
+      btn.addEventListener('click', () => {
+        const isOpen = !menu.classList.contains('hidden');
+        menu.classList.toggle('hidden');
+        btn.setAttribute('aria-expanded', String(!isOpen));
+      });
+    }
+  </script>
+
+
+</body></html>

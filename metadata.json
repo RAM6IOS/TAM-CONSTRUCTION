@@ -1,0 +1,6 @@
+{
+  "name": "TAM CONSTRUCTION",
+  "description": "Bureau d'Études Techniques, Expertise et Entreprise de Réalisation Tous Corps d'État en Algérie.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
