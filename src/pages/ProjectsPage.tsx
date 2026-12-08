@@ -1,36 +1,42 @@
 import { useEffect, useState } from 'react';
 import { SafeImage } from '../components/SafeImage';
 import {
+  Lang,
   PageRoute,
-  PROJECT_CATEGORIES,
-  ProjectCategory,
-  ProjectItem,
-  PROJECTS,
+  PROJECT_CATEGORY_KEYS,
+  ProjectCategoryKey,
+  TRANSLATIONS,
 } from '../data/tamData';
 
 interface ProjectsPageProps {
+  lang: Lang;
   onNavigate: (route: PageRoute, anchor?: string, preselectProjectType?: string) => void;
 }
 
-export function ProjectsPage({ onNavigate }: ProjectsPageProps) {
-  const [selectedCategory, setSelectedCategory] = useState<ProjectCategory>('Tous');
-  const [activeProject, setActiveProject] = useState<ProjectItem | null>(null);
+export function ProjectsPage({ lang, onNavigate }: ProjectsPageProps) {
+  const t = TRANSLATIONS[lang].projects;
+  const [selectedCategory, setSelectedCategory] = useState<ProjectCategoryKey>('all');
+  const [activeProjectId, setActiveProjectId] = useState<string | null>(null);
 
   const filteredProjects =
-    selectedCategory === 'Tous'
-      ? PROJECTS
-      : PROJECTS.filter((project) => project.category === selectedCategory);
+    selectedCategory === 'all'
+      ? t.items
+      : t.items.filter((project) => project.categoryKey === selectedCategory);
+
+  const activeProject = activeProjectId
+    ? t.items.find((p) => p.id === activeProjectId) ?? null
+    : null;
 
   useEffect(() => {
-    if (!activeProject) return;
+    if (!activeProjectId) return;
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
-        setActiveProject(null);
+        setActiveProjectId(null);
       }
     };
     document.addEventListener('keydown', handleKeyDown);
     return () => document.removeEventListener('keydown', handleKeyDown);
-  }, [activeProject]);
+  }, [activeProjectId]);
 
   return (
     <>
@@ -40,14 +46,14 @@ export function ProjectsPage({ onNavigate }: ProjectsPageProps) {
           <div className="flex items-center gap-3">
             <span className="w-8 h-0.5 bg-primary" aria-hidden="true" />
             <span className="font-label text-label-md uppercase tracking-wider text-on-secondary">
-              Portfolio illustratif
+              {t.headerEyebrow}
             </span>
           </div>
           <h1 className="font-display text-display-md-mobile md:text-display-md text-on-secondary max-w-3xl text-balance">
-            Nos réalisations
+            {t.headerTitle}
           </h1>
           <p className="font-body text-body-lg text-outline-variant max-w-2xl">
-            Galerie de démonstration présentant les typologies d&apos;ouvrages couvertes par TAM CONSTRUCTION. Ces fiches servent d&apos;exemples illustratifs en attente de vos références photographiques officielles.
+            {t.headerSubtitle}
           </p>
         </div>
       </section>
@@ -58,25 +64,25 @@ export function ProjectsPage({ onNavigate }: ProjectsPageProps) {
           {/* Category Filter Tabs */}
           <div
             role="tablist"
-            aria-label="Filtrer par catégorie de projet"
+            aria-label={t.filterTablistLabel}
             className="flex flex-wrap items-center gap-2 border-b border-outline-variant"
           >
-            {PROJECT_CATEGORIES.map((category) => {
-              const isSelected = selectedCategory === category;
+            {PROJECT_CATEGORY_KEYS.map((categoryKey) => {
+              const isSelected = selectedCategory === categoryKey;
               return (
                 <button
-                  key={category}
+                  key={categoryKey}
                   role="tab"
                   type="button"
                   aria-selected={isSelected}
-                  onClick={() => setSelectedCategory(category)}
+                  onClick={() => setSelectedCategory(categoryKey)}
                   className={`px-4 py-3 font-label text-label-lg border-b-2 -mb-px transition-colors duration-state-change whitespace-nowrap shrink-0 cursor-pointer ${
                     isSelected
                       ? 'text-primary border-primary'
                       : 'text-on-surface-variant hover:text-on-surface border-transparent'
                   }`}
                 >
-                  {category}
+                  {t.categoryLabels[categoryKey]}
                 </button>
               );
             })}
@@ -99,7 +105,7 @@ export function ProjectsPage({ onNavigate }: ProjectsPageProps) {
                   </div>
                   <div className="p-6 flex flex-col gap-2">
                     <span className="font-label text-label-md uppercase tracking-wider text-primary">
-                      {project.category}
+                      {project.categoryLabel}
                     </span>
                     <h2 className="font-title text-title-lg text-on-surface">{project.title}</h2>
                     <p className="font-body text-body-sm text-on-surface-variant">
@@ -110,11 +116,14 @@ export function ProjectsPage({ onNavigate }: ProjectsPageProps) {
                 <footer className="px-6 pb-6 pt-3 border-t border-outline-variant">
                   <button
                     type="button"
-                    onClick={() => setActiveProject(project)}
+                    onClick={() => setActiveProjectId(project.id)}
                     className="inline-flex items-center gap-2 font-label text-label-lg text-primary hover:text-primary-hover transition-colors cursor-pointer"
                   >
-                    <span>Consulter la fiche</span>
-                    <span className="material-symbols-outlined text-title-md" aria-hidden="true">
+                    <span>{t.cardAction}</span>
+                    <span
+                      className="material-symbols-outlined text-title-md rtl:rotate-180"
+                      aria-hidden="true"
+                    >
                       arrow_forward
                     </span>
                   </button>
@@ -134,7 +143,7 @@ export function ProjectsPage({ onNavigate }: ProjectsPageProps) {
           aria-labelledby="modal-title"
           onClick={(e) => {
             if (e.target === e.currentTarget) {
-              setActiveProject(null);
+              setActiveProjectId(null);
             }
           }}
           className="fixed inset-0 z-50 bg-secondary/75 flex items-center justify-center p-4 md:p-8"
@@ -142,12 +151,12 @@ export function ProjectsPage({ onNavigate }: ProjectsPageProps) {
           <div className="bg-surface border border-outline-variant rounded-xs max-w-2xl w-full max-h-[90vh] overflow-y-auto flex flex-col">
             <div className="flex items-center justify-between px-6 py-4 border-b border-outline-variant sticky top-0 bg-surface z-10">
               <span className="font-label text-label-md uppercase tracking-wider text-primary">
-                {activeProject.category}
+                {activeProject.categoryLabel}
               </span>
               <button
                 type="button"
-                aria-label="Fermer les détails du projet"
-                onClick={() => setActiveProject(null)}
+                aria-label={t.modalCloseLabel}
+                onClick={() => setActiveProjectId(null)}
                 className="inline-flex items-center justify-center w-9 h-9 bg-surface hover:bg-surface-container-low text-on-surface border border-outline-variant rounded-xs cursor-pointer"
               >
                 <span className="material-symbols-outlined text-title-md" aria-hidden="true">
@@ -171,7 +180,7 @@ export function ProjectsPage({ onNavigate }: ProjectsPageProps) {
               </p>
               <div className="border-t border-outline-variant pt-4 flex flex-col gap-2">
                 <span className="font-label text-label-md text-on-surface">
-                  Prestations illustrées :
+                  {t.modalPrestationsTitle}
                 </span>
                 <ul className="flex flex-col gap-1.5 font-body text-body-sm text-on-surface-variant">
                   {activeProject.prestations.map((item) => (
@@ -193,12 +202,12 @@ export function ProjectsPage({ onNavigate }: ProjectsPageProps) {
                   onClick={(e) => {
                     e.preventDefault();
                     const typeVal = activeProject.contactTypeValue;
-                    setActiveProject(null);
+                    setActiveProjectId(null);
                     onNavigate('/contact', undefined, typeVal);
                   }}
                   className="inline-flex items-center gap-2 bg-primary hover:bg-primary-hover text-on-primary px-5 py-2.5 rounded-xs font-label text-label-lg transition-colors whitespace-nowrap shrink-0"
                 >
-                  <span>Discuter d&apos;un projet similaire</span>
+                  <span>{t.modalCta}</span>
                 </a>
               </div>
             </div>

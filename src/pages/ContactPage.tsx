@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
+import { Lang, TRANSLATIONS } from '../data/tamData';
 
 interface ContactPageProps {
+  lang: Lang;
   initialProjectType?: string;
 }
 
@@ -12,16 +14,9 @@ interface FormErrors {
   message?: boolean;
 }
 
-const PROJECT_TYPE_LABELS: Record<string, string> = {
-  etudes: 'Études techniques et génie civil',
-  architecture: 'Architecture et conception',
-  expertise: 'Expertise et diagnostic technique',
-  suivi: 'Suivi et contrôle des travaux',
-  metres: 'Études de prix et métrés',
-  tce: "Réalisation tous corps d'état",
-};
+export function ContactPage({ lang, initialProjectType = '' }: ContactPageProps) {
+  const t = TRANSLATIONS[lang].contact;
 
-export function ContactPage({ initialProjectType = '' }: ContactPageProps) {
   const [name, setName] = useState('');
   const [company, setCompany] = useState('');
   const [email, setEmail] = useState('');
@@ -31,7 +26,7 @@ export function ContactPage({ initialProjectType = '' }: ContactPageProps) {
   const [errors, setErrors] = useState<FormErrors>({});
   const [submittedInfo, setSubmittedInfo] = useState<{
     name: string;
-    projectTypeLabel: string;
+    projectTypeValue: string;
   } | null>(null);
 
   const successRef = useRef<HTMLDivElement>(null);
@@ -62,7 +57,7 @@ export function ContactPage({ initialProjectType = '' }: ContactPageProps) {
 
     setSubmittedInfo({
       name: name.trim(),
-      projectTypeLabel: PROJECT_TYPE_LABELS[projectType] ?? projectType,
+      projectTypeValue: projectType,
     });
     setName('');
     setCompany('');
@@ -77,6 +72,11 @@ export function ContactPage({ initialProjectType = '' }: ContactPageProps) {
     });
   };
 
+  const submittedTypeLabel = submittedInfo
+    ? t.projectTypeOptions.find((o) => o.value === submittedInfo.projectTypeValue)?.label ??
+      submittedInfo.projectTypeValue
+    : '';
+
   return (
     <>
       {/* PAGE HEADER */}
@@ -85,14 +85,14 @@ export function ContactPage({ initialProjectType = '' }: ContactPageProps) {
           <div className="flex items-center gap-3">
             <span className="w-8 h-0.5 bg-primary" aria-hidden="true" />
             <span className="font-label text-label-md uppercase tracking-wider text-on-secondary">
-              Contact &amp; Devis
+              {t.headerEyebrow}
             </span>
           </div>
           <h1 className="font-display text-display-md-mobile md:text-display-md text-on-secondary max-w-3xl text-balance">
-            Parlons de votre prochain projet.
+            {t.headerTitle}
           </h1>
           <p className="font-body text-body-lg text-outline-variant max-w-2xl">
-            Transmettez-nous les grandes lignes de votre besoin pour une étude technique, une mission d&apos;expertise ou une réalisation tous corps d&apos;état.
+            {t.headerSubtitle}
           </p>
         </div>
       </section>
@@ -103,10 +103,10 @@ export function ContactPage({ initialProjectType = '' }: ContactPageProps) {
           {/* Contact Form */}
           <div className="lg:col-span-7 bg-surface border border-outline-variant rounded-xs p-8 md:p-10">
             <h2 className="font-headline text-headline-sm text-on-surface mb-2">
-              Formulaire de demande
+              {t.formTitle}
             </h2>
             <p className="font-body text-body-sm text-on-surface-variant mb-8">
-              Les champs marqués d&apos;un astérisque (*) sont obligatoires.
+              {t.formRequiredNote}
             </p>
 
             {/* Success State */}
@@ -124,12 +124,13 @@ export function ContactPage({ initialProjectType = '' }: ContactPageProps) {
                     check_circle
                   </span>
                   <div className="flex flex-col gap-1">
-                    <h3 className="font-title text-title-md text-on-surface">
-                      Demande enregistrée avec succès
-                    </h3>
+                    <h3 className="font-title text-title-md text-on-surface">{t.successTitle}</h3>
                     <p className="font-body text-body-sm text-on-surface-variant">
-                      Merci {submittedInfo.name}. Votre demande concernant «{' '}
-                      {submittedInfo.projectTypeLabel} » a bien été prise en compte par notre équipe technique.
+                      {t.successBodyPrefix}
+                      {submittedInfo.name}
+                      {t.successBodyMiddle}
+                      {submittedTypeLabel}
+                      {t.successBodySuffix}
                     </p>
                   </div>
                 </div>
@@ -139,7 +140,9 @@ export function ContactPage({ initialProjectType = '' }: ContactPageProps) {
             <form className="flex flex-col gap-6" onSubmit={handleSubmit} noValidate>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                 <label className="flex flex-col gap-1.5">
-                  <span className="font-label text-label-md text-on-surface">Nom complet *</span>
+                  <span className="font-label text-label-md text-on-surface">
+                    {t.fields.nameLabel}
+                  </span>
                   <input
                     id="field-name"
                     type="text"
@@ -149,26 +152,26 @@ export function ContactPage({ initialProjectType = '' }: ContactPageProps) {
                       setName(e.target.value);
                       if (errors.name) setErrors((prev) => ({ ...prev, name: false }));
                     }}
-                    placeholder="Votre nom et prénom"
+                    placeholder={t.fields.namePlaceholder}
                     className="w-full bg-surface border border-outline-variant focus:border-secondary focus:ring-0 focus:outline-none rounded-xs px-4 py-3 font-body text-body-md text-on-surface placeholder:text-outline"
                   />
                   {errors.name && (
                     <span className="font-body text-body-sm text-error" role="alert">
-                      Veuillez renseigner votre nom.
+                      {t.fields.nameError}
                     </span>
                   )}
                 </label>
 
                 <label className="flex flex-col gap-1.5">
                   <span className="font-label text-label-md text-on-surface">
-                    Entreprise / Organisme
+                    {t.fields.companyLabel}
                   </span>
                   <input
                     id="field-company"
                     type="text"
                     value={company}
                     onChange={(e) => setCompany(e.target.value)}
-                    placeholder="Raison sociale"
+                    placeholder={t.fields.companyPlaceholder}
                     className="w-full bg-surface border border-outline-variant focus:border-secondary focus:ring-0 focus:outline-none rounded-xs px-4 py-3 font-body text-body-md text-on-surface placeholder:text-outline"
                   />
                 </label>
@@ -176,10 +179,12 @@ export function ContactPage({ initialProjectType = '' }: ContactPageProps) {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                 <label className="flex flex-col gap-1.5">
-                  <span className="font-label text-label-md text-on-surface">E-mail *</span>
+                  <span className="font-label text-label-md text-on-surface">
+                    {t.fields.emailLabel}
+                  </span>
                   <div className="relative flex items-center">
                     <span
-                      className="material-symbols-outlined text-title-md text-outline absolute left-3.5 pointer-events-none"
+                      className="material-symbols-outlined text-title-md text-outline absolute start-3.5 pointer-events-none"
                       aria-hidden="true"
                     >
                       mail
@@ -194,22 +199,24 @@ export function ContactPage({ initialProjectType = '' }: ContactPageProps) {
                         setEmail(e.target.value);
                         if (errors.email) setErrors((prev) => ({ ...prev, email: false }));
                       }}
-                      placeholder="contact@entreprise.dz"
-                      className="w-full bg-surface border border-outline-variant focus:border-secondary focus:ring-0 focus:outline-none rounded-xs pl-11 pr-4 py-3 font-body text-body-md text-on-surface placeholder:text-outline"
+                      placeholder={t.fields.emailPlaceholder}
+                      className="w-full bg-surface border border-outline-variant focus:border-secondary focus:ring-0 focus:outline-none rounded-xs ps-11 pe-4 py-3 font-body text-body-md text-on-surface placeholder:text-outline"
                     />
                   </div>
                   {errors.email && (
                     <span className="font-body text-body-sm text-error" role="alert">
-                      Veuillez saisir une adresse e-mail valide.
+                      {t.fields.emailError}
                     </span>
                   )}
                 </label>
 
                 <label className="flex flex-col gap-1.5">
-                  <span className="font-label text-label-md text-on-surface">Téléphone *</span>
+                  <span className="font-label text-label-md text-on-surface">
+                    {t.fields.phoneLabel}
+                  </span>
                   <div className="relative flex items-center">
                     <span
-                      className="material-symbols-outlined text-title-md text-outline absolute left-3.5 pointer-events-none"
+                      className="material-symbols-outlined text-title-md text-outline absolute start-3.5 pointer-events-none"
                       aria-hidden="true"
                     >
                       call
@@ -217,6 +224,7 @@ export function ContactPage({ initialProjectType = '' }: ContactPageProps) {
                     <input
                       id="field-phone"
                       type="tel"
+                      dir="ltr"
                       required
                       inputMode="tel"
                       value={phone}
@@ -224,20 +232,22 @@ export function ContactPage({ initialProjectType = '' }: ContactPageProps) {
                         setPhone(e.target.value);
                         if (errors.phone) setErrors((prev) => ({ ...prev, phone: false }));
                       }}
-                      placeholder="+213 ..."
-                      className="w-full bg-surface border border-outline-variant focus:border-secondary focus:ring-0 focus:outline-none rounded-xs pl-11 pr-4 py-3 font-body text-body-md text-on-surface placeholder:text-outline"
+                      placeholder={t.fields.phonePlaceholder}
+                      className="w-full bg-surface border border-outline-variant focus:border-secondary focus:ring-0 focus:outline-none rounded-xs ps-11 pe-4 py-3 font-body text-body-md text-on-surface placeholder:text-outline rtl:text-right"
                     />
                   </div>
                   {errors.phone && (
                     <span className="font-body text-body-sm text-error" role="alert">
-                      Veuillez indiquer un numéro de téléphone.
+                      {t.fields.phoneError}
                     </span>
                   )}
                 </label>
               </div>
 
               <label className="flex flex-col gap-1.5">
-                <span className="font-label text-label-md text-on-surface">Type de projet *</span>
+                <span className="font-label text-label-md text-on-surface">
+                  {t.fields.typeLabel}
+                </span>
                 <select
                   id="field-type"
                   required
@@ -248,23 +258,24 @@ export function ContactPage({ initialProjectType = '' }: ContactPageProps) {
                   }}
                   className="w-full bg-surface border border-outline-variant focus:border-secondary focus:ring-0 focus:outline-none rounded-xs px-4 py-3 font-body text-body-md text-on-surface"
                 >
-                  <option value="">Sélectionnez un domaine</option>
-                  <option value="etudes">Études techniques et génie civil</option>
-                  <option value="architecture">Architecture et conception</option>
-                  <option value="expertise">Expertise et diagnostic technique</option>
-                  <option value="suivi">Suivi et contrôle des travaux</option>
-                  <option value="metres">Études de prix et métrés</option>
-                  <option value="tce">Réalisation tous corps d&apos;état</option>
+                  <option value="">{t.fields.typePlaceholder}</option>
+                  {t.projectTypeOptions.map((option) => (
+                    <option key={option.value} value={option.value}>
+                      {option.label}
+                    </option>
+                  ))}
                 </select>
                 {errors.type && (
                   <span className="font-body text-body-sm text-error" role="alert">
-                    Veuillez sélectionner un type de projet.
+                    {t.fields.typeError}
                   </span>
                 )}
               </label>
 
               <label className="flex flex-col gap-1.5">
-                <span className="font-label text-label-md text-on-surface">Message *</span>
+                <span className="font-label text-label-md text-on-surface">
+                  {t.fields.messageLabel}
+                </span>
                 <textarea
                   id="field-message"
                   rows={5}
@@ -274,12 +285,12 @@ export function ContactPage({ initialProjectType = '' }: ContactPageProps) {
                     setMessage(e.target.value);
                     if (errors.message) setErrors((prev) => ({ ...prev, message: false }));
                   }}
-                  placeholder="Décrivez votre projet, sa localisation et vos objectifs..."
+                  placeholder={t.fields.messagePlaceholder}
                   className="w-full bg-surface border border-outline-variant focus:border-secondary focus:ring-0 focus:outline-none rounded-xs px-4 py-3 font-body text-body-md text-on-surface placeholder:text-outline"
                 />
                 {errors.message && (
                   <span className="font-body text-body-sm text-error" role="alert">
-                    Veuillez décrire votre besoin.
+                    {t.fields.messageError}
                   </span>
                 )}
               </label>
@@ -289,8 +300,11 @@ export function ContactPage({ initialProjectType = '' }: ContactPageProps) {
                   type="submit"
                   className="inline-flex items-center gap-2 bg-primary hover:bg-primary-hover text-on-primary px-8 py-3.5 rounded-xs font-label text-label-lg transition-colors duration-state-change cursor-pointer whitespace-nowrap shrink-0"
                 >
-                  <span>Envoyer ma demande</span>
-                  <span className="material-symbols-outlined text-title-md" aria-hidden="true">
+                  <span>{t.submitButton}</span>
+                  <span
+                    className="material-symbols-outlined text-title-md rtl:rotate-180"
+                    aria-hidden="true"
+                  >
                     arrow_forward
                   </span>
                 </button>
@@ -301,12 +315,8 @@ export function ContactPage({ initialProjectType = '' }: ContactPageProps) {
           {/* Contact Information */}
           <aside className="lg:col-span-5 flex flex-col gap-6">
             <div className="bg-surface-container-low border border-outline-variant rounded-xs p-8 flex flex-col gap-6">
-              <h2 className="font-headline text-headline-sm text-on-surface">
-                Informations de contact
-              </h2>
-              <p className="font-body text-body-sm text-on-surface-variant">
-                Champs prévus pour accueillir les coordonnées officielles vérifiées de TAM CONSTRUCTION.
-              </p>
+              <h2 className="font-headline text-headline-sm text-on-surface">{t.infoTitle}</h2>
+              <p className="font-body text-body-sm text-on-surface-variant">{t.infoSubtitle}</p>
 
               <div className="flex flex-col gap-5 pt-2">
                 <div className="flex items-start gap-4">
@@ -317,9 +327,11 @@ export function ContactPage({ initialProjectType = '' }: ContactPageProps) {
                     location_on
                   </span>
                   <div className="flex flex-col gap-1">
-                    <span className="font-label text-label-md text-on-surface">Adresse</span>
+                    <span className="font-label text-label-md text-on-surface">
+                      {t.infoItems.addressLabel}
+                    </span>
                     <span className="font-body text-body-sm text-on-surface-variant">
-                      [Adresse complète du bureau / siège en Algérie à insérer]
+                      {t.infoItems.addressValue}
                     </span>
                   </div>
                 </div>
@@ -332,9 +344,11 @@ export function ContactPage({ initialProjectType = '' }: ContactPageProps) {
                     call
                   </span>
                   <div className="flex flex-col gap-1">
-                    <span className="font-label text-label-md text-on-surface">Téléphone</span>
+                    <span className="font-label text-label-md text-on-surface">
+                      {t.infoItems.phoneLabel}
+                    </span>
                     <span className="font-body text-body-sm text-on-surface-variant">
-                      [Numéro de téléphone officiel à insérer]
+                      {t.infoItems.phoneValue}
                     </span>
                   </div>
                 </div>
@@ -348,10 +362,10 @@ export function ContactPage({ initialProjectType = '' }: ContactPageProps) {
                   </span>
                   <div className="flex flex-col gap-1">
                     <span className="font-label text-label-md text-on-surface">
-                      Courrier électronique
+                      {t.infoItems.emailLabel}
                     </span>
                     <span className="font-body text-body-sm text-on-surface-variant">
-                      [Adresse e-mail professionnelle à insérer]
+                      {t.infoItems.emailValue}
                     </span>
                   </div>
                 </div>
@@ -365,10 +379,10 @@ export function ContactPage({ initialProjectType = '' }: ContactPageProps) {
                   </span>
                   <div className="flex flex-col gap-1">
                     <span className="font-label text-label-md text-on-surface">
-                      Horaires d&apos;ouverture
+                      {t.infoItems.hoursLabel}
                     </span>
                     <span className="font-body text-body-sm text-on-surface-variant">
-                      [Jours et horaires de réception à insérer]
+                      {t.infoItems.hoursValue}
                     </span>
                   </div>
                 </div>

@@ -1,11 +1,14 @@
 import { SafeImage } from '../components/SafeImage';
-import { DETAILED_SERVICES, PageRoute } from '../data/tamData';
+import { Lang, PageRoute, TRANSLATIONS } from '../data/tamData';
 
 interface ServicesPageProps {
+  lang: Lang;
   onNavigate: (route: PageRoute, anchor?: string) => void;
 }
 
-export function ServicesPage({ onNavigate }: ServicesPageProps) {
+export function ServicesPage({ lang, onNavigate }: ServicesPageProps) {
+  const t = TRANSLATIONS[lang].services;
+
   const scrollToSection = (id: string) => {
     const el = document.getElementById(id);
     if (el) {
@@ -21,19 +24,19 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
           <div className="flex items-center gap-3">
             <span className="w-8 h-0.5 bg-primary" aria-hidden="true" />
             <span className="font-label text-label-md uppercase tracking-wider text-on-secondary">
-              Offre technique &amp; opérationnelle
+              {t.headerEyebrow}
             </span>
           </div>
           <h1 className="font-display text-display-md-mobile md:text-display-md text-on-secondary max-w-3xl text-balance">
-            Nos services d&apos;ingénierie, d&apos;expertise et de réalisation
+            {t.headerTitle}
           </h1>
           <p className="font-body text-body-lg text-outline-variant max-w-2xl">
-            Six pôles complémentaires pour concevoir, calculer, contrôler et bâtir vos ouvrages avec rigueur.
+            {t.headerSubtitle}
           </p>
 
           {/* Anchor quick links */}
           <div className="flex flex-wrap gap-3 pt-4">
-            {DETAILED_SERVICES.map((service) => (
+            {t.list.map((service) => (
               <a
                 key={service.id}
                 href={`#${service.id}`}
@@ -51,8 +54,8 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
       </section>
 
       {/* 6 SERVICE SECTIONS */}
-      {DETAILED_SERVICES.map((service, index) => {
-        const isLast = index === DETAILED_SERVICES.length - 1;
+      {t.list.map((service, index) => {
+        const isLast = index === t.list.length - 1;
         const bgClass =
           service.bgTone === 'surface' ? 'bg-surface' : 'bg-surface-container-low';
         const imgBgClass =
@@ -121,8 +124,11 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
                       }}
                       className="inline-flex items-center gap-2 bg-primary hover:bg-primary-hover text-on-primary px-6 py-3 rounded-xs font-label text-label-lg transition-colors duration-state-change whitespace-nowrap shrink-0"
                     >
-                      <span>Demander un devis</span>
-                      <span className="material-symbols-outlined text-title-md" aria-hidden="true">
+                      <span>{t.ctaQuote}</span>
+                      <span
+                        className="material-symbols-outlined text-title-md rtl:rotate-180"
+                        aria-hidden="true"
+                      >
                         arrow_forward
                       </span>
                     </a>

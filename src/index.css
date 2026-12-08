@@ -44,11 +44,11 @@
   --spacing-section-lg: 96px;
   --spacing-page-margin: 24px;
 
-  --font-display: "Red Hat Text", sans-serif;
-  --font-headline: "Red Hat Text", sans-serif;
-  --font-title: "Red Hat Text", sans-serif;
-  --font-body: "Instrument Sans", sans-serif;
-  --font-label: "Instrument Sans", sans-serif;
+  --font-display: "Red Hat Text", "Cairo", sans-serif;
+  --font-headline: "Red Hat Text", "Cairo", sans-serif;
+  --font-title: "Red Hat Text", "Cairo", sans-serif;
+  --font-body: "Instrument Sans", "Cairo", sans-serif;
+  --font-label: "Instrument Sans", "Cairo", sans-serif;
   --font-mono: "Red Hat Mono", monospace;
 
   --text-display-lg: 56px;
@@ -138,6 +138,10 @@
   --ease-state-change: ease-out;
   --ease-surface-enter: cubic-bezier(0.2, 0, 0, 1);
   --ease-surface-exit: cubic-bezier(0.3, 0, 1, 1);
+}
+
+[dir="rtl"] * {
+  letter-spacing: 0 !important;
 }
 
 .material-symbols-outlined {

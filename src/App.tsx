@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
-import { PAGE_TITLES, PageRoute } from './data/tamData';
+import { Lang, PageRoute, TRANSLATIONS } from './data/tamData';
 import { AboutPage } from './pages/AboutPage';
 import { ContactPage } from './pages/ContactPage';
 import { ExpertisePage } from './pages/ExpertisePage';
@@ -18,6 +18,8 @@ const VALID_ROUTES: PageRoute[] = [
   '/contact',
 ];
 
+const LANG_STORAGE_KEY = 'tam_lang';
+
 function normalizeRoute(pathname: string): PageRoute {
   const cleaned = pathname.replace(/\/+$/, '') || '/';
   if (VALID_ROUTES.includes(cleaned as PageRoute)) {
@@ -26,7 +28,25 @@ function normalizeRoute(pathname: string): PageRoute {
   return '/';
 }
 
+function getInitialLang(): Lang {
+  try {
+    const params = new URLSearchParams(window.location.search);
+    const paramLang = params.get('lang');
+    if (paramLang === 'ar' || paramLang === 'fr') {
+      return paramLang;
+    }
+    const stored = window.localStorage.getItem(LANG_STORAGE_KEY);
+    if (stored === 'ar' || stored === 'fr') {
+      return stored;
+    }
+  } catch {
+    // Ignore storage access errors
+  }
+  return 'fr';
+}
+
 export default function App() {
+  const [lang, setLang] = useState<Lang>(() => getInitialLang());
   const [currentRoute, setCurrentRoute] = useState<PageRoute>(() =>
     normalizeRoute(window.location.pathname)
   );
@@ -34,6 +54,15 @@ export default function App() {
     window.location.hash ? window.location.hash.slice(1) : undefined
   );
   const [contactProjectType, setContactProjectType] = useState<string>('');
+
+  const handleChangeLang = useCallback((nextLang: Lang) => {
+    setLang(nextLang);
+    try {
+      window.localStorage.setItem(LANG_STORAGE_KEY, nextLang);
+    } catch {
+      // Ignore storage access errors
+    }
+  }, []);
 
   const navigate = useCallback(
     (route: PageRoute, anchor?: string, preselectProjectType?: string) => {
@@ -68,8 +97,19 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    document.title = PAGE_TITLES[currentRoute];
-  }, [currentRoute]);
+    const html = document.documentElement;
+    html.lang = lang;
+    html.dir = lang === 'ar' ? 'rtl' : 'ltr';
+  }, [lang]);
+
+  useEffect(() => {
+    const t = TRANSLATIONS[lang];
+    document.title = t.pageTitles[currentRoute];
+    const metaDesc = document.querySelector('meta[name="description"]');
+    if (metaDesc) {
+      metaDesc.setAttribute('content', t.metaDescription);
+    }
+  }, [currentRoute, lang]);
 
   useEffect(() => {
     if (!pendingAnchor) return;
@@ -85,20 +125,27 @@ export default function App() {
 
   return (
     <div className="min-h-screen flex flex-col bg-surface text-on-surface font-body">
-      <Header currentRoute={currentRoute} onNavigate={navigate} />
+      <Header
+        currentRoute={currentRoute}
+        lang={lang}
+        onChangeLang={handleChangeLang}
+        onNavigate={navigate}
+      />
 
       <main className="flex-1">
-        {currentRoute === '/' && <HomePage onNavigate={navigate} />}
-        {currentRoute === '/a-propos' && <AboutPage onNavigate={navigate} />}
-        {currentRoute === '/nos-services' && <ServicesPage onNavigate={navigate} />}
-        {currentRoute === '/nos-realisations' && <ProjectsPage onNavigate={navigate} />}
-        {currentRoute === '/expertise' && <ExpertisePage onNavigate={navigate} />}
+        {currentRoute === '/' && <HomePage lang={lang} onNavigate={navigate} />}
+        {currentRoute === '/a-propos' && <AboutPage lang={lang} onNavigate={navigate} />}
+        {currentRoute === '/nos-services' && <ServicesPage lang={lang} onNavigate={navigate} />}
+        {currentRoute === '/nos-realisations' && (
+          <ProjectsPage lang={lang} onNavigate={navigate} />
+        )}
+        {currentRoute === '/expertise' && <ExpertisePage lang={lang} onNavigate={navigate} />}
         {currentRoute === '/contact' && (
-          <ContactPage initialProjectType={contactProjectType} />
+          <ContactPage lang={lang} initialProjectType={contactProjectType} />
         )}
       </main>
 
-      <Footer onNavigate={navigate} />
+      <Footer lang={lang} onNavigate={navigate} />
     </div>
   );
 }

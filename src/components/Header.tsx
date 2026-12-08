@@ -1,14 +1,17 @@
 import { useState } from 'react';
-import { IMAGES, NAV_ITEMS, PageRoute } from '../data/tamData';
+import { IMAGES, Lang, PageRoute, TRANSLATIONS } from '../data/tamData';
 import { SafeImage } from './SafeImage';
 
 interface HeaderProps {
   currentRoute: PageRoute;
+  lang: Lang;
+  onChangeLang: (lang: Lang) => void;
   onNavigate: (route: PageRoute, anchor?: string) => void;
 }
 
-export function Header({ currentRoute, onNavigate }: HeaderProps) {
+export function Header({ currentRoute, lang, onChangeLang, onNavigate }: HeaderProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const t = TRANSLATIONS[lang];
 
   const handleLinkClick = (
     e: React.MouseEvent<HTMLAnchorElement>,
@@ -27,17 +30,19 @@ export function Header({ currentRoute, onNavigate }: HeaderProps) {
           href="/"
           onClick={(e) => handleLinkClick(e, '/')}
           className="flex items-center shrink-0 focus-visible:outline-2 focus-visible:outline-primary rounded-xs"
-          aria-label="TAM CONSTRUCTION — Accueil"
+          aria-label={t.header.logoAriaLabel}
         >
-          <SafeImage
-            src={IMAGES.logo}
-            alt="TAM CONSTRUCTION"
-            className="h-14 w-auto object-contain"
-          />
+          <div className="w-28 sm:w-32 h-16 sm:h-[72px] overflow-hidden flex items-center justify-center">
+            <SafeImage
+              src={IMAGES.logo}
+              alt="TAM CONSTRUCTION"
+              className="w-28 sm:w-32 h-28 sm:h-32 max-w-none object-contain"
+            />
+          </div>
         </a>
 
-        <nav aria-label="Navigation principale" className="hidden lg:flex items-center gap-8">
-          {NAV_ITEMS.map((item) => {
+        <nav aria-label={t.header.mainNavLabel} className="hidden lg:flex items-center gap-6 xl:gap-8">
+          {t.navItems.map((item) => {
             const isActive = currentRoute === item.path;
             return (
               <a
@@ -57,18 +62,50 @@ export function Header({ currentRoute, onNavigate }: HeaderProps) {
           })}
         </nav>
 
-        <div className="flex items-center gap-4 shrink-0">
+        <div className="flex items-center gap-3 shrink-0">
+          <div
+            role="group"
+            aria-label={t.header.langSwitcherLabel}
+            className="inline-flex items-center border border-outline-variant rounded-xs bg-surface-container-low p-0.5 shrink-0"
+          >
+            <button
+              type="button"
+              onClick={() => onChangeLang('fr')}
+              aria-pressed={lang === 'fr'}
+              className={`px-2.5 py-1.5 font-label text-label-md rounded-xs transition-colors duration-state-change whitespace-nowrap shrink-0 cursor-pointer ${
+                lang === 'fr'
+                  ? 'bg-surface text-primary shadow-xs font-semibold'
+                  : 'text-on-surface-variant hover:text-on-surface'
+              }`}
+            >
+              FR
+            </button>
+            <button
+              type="button"
+              onClick={() => onChangeLang('ar')}
+              aria-pressed={lang === 'ar'}
+              className={`px-2.5 py-1.5 font-label text-label-md rounded-xs transition-colors duration-state-change whitespace-nowrap shrink-0 cursor-pointer ${
+                lang === 'ar'
+                  ? 'bg-surface text-primary shadow-xs font-semibold'
+                  : 'text-on-surface-variant hover:text-on-surface'
+              }`}
+            >
+              العربية
+            </button>
+          </div>
+
           <a
             href="/contact"
             onClick={(e) => handleLinkClick(e, '/contact')}
-            className="hidden sm:inline-flex items-center justify-center bg-primary hover:bg-primary-hover text-on-primary px-6 py-3 rounded-xs font-label text-label-lg transition-colors duration-state-change ease-state-change whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+            className="hidden sm:inline-flex items-center justify-center bg-primary hover:bg-primary-hover text-on-primary px-5 py-3 rounded-xs font-label text-label-lg transition-colors duration-state-change ease-state-change whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
           >
-            Demander un devis
+            {t.header.ctaButton}
           </a>
+
           <button
             id="mobile-menu-btn"
             type="button"
-            aria-label={mobileMenuOpen ? 'Fermer le menu' : 'Ouvrir le menu'}
+            aria-label={mobileMenuOpen ? t.header.closeMenuLabel : t.header.openMenuLabel}
             aria-expanded={mobileMenuOpen}
             aria-controls="mobile-menu"
             onClick={() => setMobileMenuOpen((prev) => !prev)}
@@ -86,8 +123,8 @@ export function Header({ currentRoute, onNavigate }: HeaderProps) {
           id="mobile-menu"
           className="lg:hidden bg-surface border-t border-outline-variant px-6 py-6"
         >
-          <nav aria-label="Navigation mobile" className="flex flex-col gap-3">
-            {NAV_ITEMS.map((item) => {
+          <nav aria-label={t.header.mobileNavLabel} className="flex flex-col gap-3">
+            {t.navItems.map((item) => {
               const isActive = currentRoute === item.path;
               return (
                 <a
@@ -110,7 +147,7 @@ export function Header({ currentRoute, onNavigate }: HeaderProps) {
               onClick={(e) => handleLinkClick(e, '/contact')}
               className="mt-2 inline-flex items-center justify-center bg-primary hover:bg-primary-hover text-on-primary px-6 py-3 rounded-xs font-label text-label-lg transition-colors"
             >
-              Demander un devis
+              {t.header.ctaButton}
             </a>
           </nav>
         </div>

@@ -1,18 +1,14 @@
 import { SafeImage } from '../components/SafeImage';
-import {
-  APPROACH_STEPS,
-  HOME_GALLERY_ITEMS,
-  HOME_SERVICE_CARDS,
-  IMAGES,
-  PageRoute,
-  WHY_CHOOSE_ITEMS,
-} from '../data/tamData';
+import { IMAGES, Lang, PageRoute, TRANSLATIONS } from '../data/tamData';
 
 interface HomePageProps {
+  lang: Lang;
   onNavigate: (route: PageRoute, anchor?: string) => void;
 }
 
-export function HomePage({ onNavigate }: HomePageProps) {
+export function HomePage({ lang, onNavigate }: HomePageProps) {
+  const t = TRANSLATIONS[lang].home;
+
   return (
     <>
       {/* HERO SECTION */}
@@ -20,7 +16,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
         <div className="absolute inset-0">
           <SafeImage
             src={IMAGES.heroArchitecture}
-            alt="Ouvrage architectural moderne en béton et verre en Algérie"
+            alt={t.heroImageAlt}
             className="w-full h-full object-cover opacity-45"
           />
           <div className="absolute inset-0 bg-secondary/65" />
@@ -30,14 +26,14 @@ export function HomePage({ onNavigate }: HomePageProps) {
             <div className="flex items-center gap-3">
               <span className="w-8 h-0.5 bg-primary" aria-hidden="true" />
               <span className="font-label text-label-md uppercase tracking-wider text-on-secondary">
-                Bureau d&apos;Études Techniques &amp; Réalisation TCE
+                {t.heroEyebrow}
               </span>
             </div>
             <h1 className="font-display text-display-lg-mobile md:text-display-lg text-on-secondary text-balance">
-              Construire avec précision. Réaliser avec confiance.
+              {t.heroTitle}
             </h1>
             <p className="font-body text-body-lg text-on-secondary max-w-2xl text-pretty">
-              Votre partenaire en études techniques, expertise et réalisation de projets de construction tous corps d&apos;état.
+              {t.heroSubtitle}
             </p>
             <div className="flex flex-wrap items-center gap-4 pt-2">
               <a
@@ -48,8 +44,11 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 }}
                 className="inline-flex items-center gap-2 bg-primary hover:bg-primary-hover text-on-primary px-6 py-3 rounded-xs font-label text-label-lg transition-colors duration-state-change whitespace-nowrap shrink-0"
               >
-                <span>Découvrir nos services</span>
-                <span className="material-symbols-outlined text-title-md" aria-hidden="true">
+                <span>{t.heroPrimaryCta}</span>
+                <span
+                  className="material-symbols-outlined text-title-md rtl:rotate-180"
+                  aria-hidden="true"
+                >
                   arrow_forward
                 </span>
               </a>
@@ -61,7 +60,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 }}
                 className="inline-flex items-center justify-center bg-surface hover:bg-surface-container-low text-on-surface px-6 py-3 rounded-xs font-label text-label-lg transition-colors duration-state-change whitespace-nowrap shrink-0"
               >
-                <span>Discuter de votre projet</span>
+                <span>{t.heroSecondaryCta}</span>
               </a>
             </div>
           </div>
@@ -75,14 +74,14 @@ export function HomePage({ onNavigate }: HomePageProps) {
             <div className="flex items-center gap-3">
               <span className="w-6 h-0.5 bg-primary" aria-hidden="true" />
               <span className="font-label text-label-md uppercase tracking-wider text-primary">
-                Présentation
+                {t.aboutEyebrow}
               </span>
             </div>
             <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface text-balance">
-              Une expertise technique au service de vos projets.
+              {t.aboutTitle}
             </h2>
             <p className="font-body text-body-lg text-on-surface-variant text-pretty">
-              TAM CONSTRUCTION accompagne les projets de construction à travers les études techniques, l&apos;expertise et les travaux de réalisation, avec une approche axée sur la rigueur, la qualité et la maîtrise technique.
+              {t.aboutBody}
             </p>
             <div className="pt-2">
               <a
@@ -93,8 +92,11 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 }}
                 className="inline-flex items-center gap-2 font-label text-label-lg text-primary hover:text-primary-hover transition-colors duration-state-change"
               >
-                <span>Découvrir l&apos;entreprise</span>
-                <span className="material-symbols-outlined text-title-md" aria-hidden="true">
+                <span>{t.aboutCta}</span>
+                <span
+                  className="material-symbols-outlined text-title-md rtl:rotate-180"
+                  aria-hidden="true"
+                >
                   arrow_forward
                 </span>
               </a>
@@ -104,7 +106,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
             <div className="aspect-video bg-surface-container-low border border-outline-variant rounded-xs overflow-hidden">
               <SafeImage
                 src={IMAGES.aboutEngineeringTeam}
-                alt="Ingénieurs et architectes consultant des plans techniques sur chantier"
+                alt={t.aboutImageAlt}
                 className="w-full h-full object-cover"
               />
             </div>
@@ -120,11 +122,11 @@ export function HomePage({ onNavigate }: HomePageProps) {
               <div className="flex items-center gap-3">
                 <span className="w-6 h-0.5 bg-primary" aria-hidden="true" />
                 <span className="font-label text-label-md uppercase tracking-wider text-primary-hover">
-                  Pôles de compétences
+                  {t.servicesEyebrow}
                 </span>
               </div>
               <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface">
-                Nos domaines d&apos;intervention
+                {t.servicesTitle}
               </h2>
             </div>
             <a
@@ -135,15 +137,18 @@ export function HomePage({ onNavigate }: HomePageProps) {
               }}
               className="inline-flex items-center gap-2 font-label text-label-lg text-on-surface hover:text-primary-hover transition-colors duration-state-change shrink-0"
             >
-              <span>Tous nos services</span>
-              <span className="material-symbols-outlined text-title-md" aria-hidden="true">
+              <span>{t.servicesAllLink}</span>
+              <span
+                className="material-symbols-outlined text-title-md rtl:rotate-180"
+                aria-hidden="true"
+              >
                 arrow_forward
               </span>
             </a>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
-            {HOME_SERVICE_CARDS.map((service) => (
+            {t.serviceCards.map((service) => (
               <article
                 key={service.title}
                 className="bg-surface border border-outline-variant rounded-xs overflow-hidden flex flex-col justify-between h-full"
@@ -172,8 +177,11 @@ export function HomePage({ onNavigate }: HomePageProps) {
                     }}
                     className="inline-flex items-center gap-2 font-label text-label-lg text-primary hover:text-primary-hover transition-colors duration-state-change"
                   >
-                    <span>En savoir plus</span>
-                    <span className="material-symbols-outlined text-title-md" aria-hidden="true">
+                    <span>{t.servicesReadMore}</span>
+                    <span
+                      className="material-symbols-outlined text-title-md rtl:rotate-180"
+                      aria-hidden="true"
+                    >
                       arrow_forward
                     </span>
                   </a>
@@ -191,16 +199,16 @@ export function HomePage({ onNavigate }: HomePageProps) {
             <div className="flex items-center gap-3">
               <span className="w-6 h-0.5 bg-primary" aria-hidden="true" />
               <span className="font-label text-label-md uppercase tracking-wider text-on-secondary">
-                Méthodologie
+                {t.approachEyebrow}
               </span>
             </div>
             <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg text-on-secondary">
-              Notre approche
+              {t.approachTitle}
             </h2>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {APPROACH_STEPS.map((step, idx) => (
+            {t.approachSteps.map((step, idx) => (
               <div
                 key={step.num}
                 className={`border-t-2 ${
@@ -226,15 +234,13 @@ export function HomePage({ onNavigate }: HomePageProps) {
               <div className="flex items-center gap-3">
                 <span className="w-6 h-0.5 bg-primary" aria-hidden="true" />
                 <span className="font-label text-label-md uppercase tracking-wider text-primary">
-                  Galerie illustrative
+                  {t.galleryEyebrow}
                 </span>
               </div>
               <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface">
-                Nos réalisations
+                {t.galleryTitle}
               </h2>
-              <p className="font-body text-body-md text-on-surface-variant">
-                Exemples visuels illustrant nos typologies d&apos;intervention en études, structures et construction tous corps d&apos;état.
-              </p>
+              <p className="font-body text-body-md text-on-surface-variant">{t.gallerySubtitle}</p>
             </div>
             <a
               href="/nos-realisations"
@@ -244,15 +250,18 @@ export function HomePage({ onNavigate }: HomePageProps) {
               }}
               className="inline-flex items-center gap-2 font-label text-label-lg text-primary hover:text-primary-hover transition-colors duration-state-change shrink-0"
             >
-              <span>Explorer la galerie</span>
-              <span className="material-symbols-outlined text-title-md" aria-hidden="true">
+              <span>{t.galleryAllLink}</span>
+              <span
+                className="material-symbols-outlined text-title-md rtl:rotate-180"
+                aria-hidden="true"
+              >
                 arrow_forward
               </span>
             </a>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
-            {HOME_GALLERY_ITEMS.map((item) => (
+            {t.galleryItems.map((item) => (
               <a
                 key={item.title}
                 href="/nos-realisations"
@@ -284,10 +293,10 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 </div>
                 <div className="px-6 pb-6 pt-3 border-t border-outline-variant flex items-center justify-between">
                   <span className="font-label text-label-lg text-on-surface group-hover:text-primary">
-                    Voir le projet
+                    {t.galleryCardAction}
                   </span>
                   <span
-                    className="material-symbols-outlined text-title-md text-primary"
+                    className="material-symbols-outlined text-title-md text-primary rtl:rotate-180"
                     aria-hidden="true"
                   >
                     arrow_forward
@@ -306,19 +315,19 @@ export function HomePage({ onNavigate }: HomePageProps) {
             <div className="flex items-center gap-3">
               <span className="w-6 h-0.5 bg-primary" aria-hidden="true" />
               <span className="font-label text-label-md uppercase tracking-wider text-primary-hover">
-                Engagements
+                {t.whyEyebrow}
               </span>
             </div>
             <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface text-balance">
-              Pourquoi nous choisir ?
+              {t.whyTitle}
             </h2>
             <p className="font-body text-body-md text-on-surface-variant text-pretty">
-              Une gouvernance technique unifiée entre le bureau d&apos;études et le terrain, pour sécuriser chaque phase de votre investissement.
+              {t.whySubtitle}
             </p>
           </div>
 
           <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-6">
-            {WHY_CHOOSE_ITEMS.map((item) => (
+            {t.whyItems.map((item) => (
               <div
                 key={item.title}
                 className="bg-surface border border-outline-variant rounded-xs p-6 flex flex-col gap-2"
@@ -338,14 +347,14 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 className="material-symbols-outlined text-headline-md text-primary shrink-0"
                 aria-hidden="true"
               >
-                handshake
+                {t.whyHighlight.icon}
               </span>
               <div className="flex flex-col gap-1">
                 <h3 className="font-title text-title-md text-on-surface">
-                  Accompagnement du projet
+                  {t.whyHighlight.title}
                 </h3>
                 <p className="font-body text-body-sm text-on-surface-variant">
-                  Un interlocuteur technique dédié de l&apos;avant-projet jusqu&apos;à la livraison de l&apos;ouvrage.
+                  {t.whyHighlight.description}
                 </p>
               </div>
             </div>
@@ -359,11 +368,9 @@ export function HomePage({ onNavigate }: HomePageProps) {
           <div className="bg-secondary text-on-secondary rounded-xs p-8 md:p-14 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
             <div className="flex flex-col gap-3 max-w-2xl">
               <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg text-on-secondary">
-                Vous avez un projet de construction ?
+                {t.finalCtaTitle}
               </h2>
-              <p className="font-body text-body-lg text-outline-variant">
-                Échangeons sur votre projet et identifions les solutions techniques adaptées à vos besoins.
-              </p>
+              <p className="font-body text-body-lg text-outline-variant">{t.finalCtaSubtitle}</p>
             </div>
             <div className="shrink-0">
               <a
@@ -374,8 +381,11 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 }}
                 className="inline-flex items-center gap-2 bg-primary hover:bg-primary-hover text-on-primary px-6 py-3 rounded-xs font-label text-label-lg transition-colors duration-state-change whitespace-nowrap shrink-0"
               >
-                <span>Contactez-nous</span>
-                <span className="material-symbols-outlined text-title-md" aria-hidden="true">
+                <span>{t.finalCtaButton}</span>
+                <span
+                  className="material-symbols-outlined text-title-md rtl:rotate-180"
+                  aria-hidden="true"
+                >
                   arrow_forward
                 </span>
               </a>
